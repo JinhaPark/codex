@@ -12,7 +12,7 @@ for (const route of ['index.html','travel/tantantan/index.html','travel/caucasus
 for (const route of ['tantantan/index.html','caucasus/index.html']) {
   assert.ok(!fs.existsSync(join(dist,route)), 'Duplicate top-level travel route must not be published: '+route);
 }
-for (const route of ['blog/index.html','blog/20261119-singlecall.html','blog/20261109-temporal.html','blog/20261103-patentparity.html']) {
+for (const route of ['blog/index.html','blog/20261215-rmt.html','blog/20261119-singlecall.html','blog/20261109-temporal.html','blog/20261103-patentparity.html']) {
   const file=join(dist,route);
   assert.ok(fs.existsSync(file), 'Missing published blog route '+route);
 }
@@ -25,7 +25,18 @@ assert.equal(patentParitySvgs.length, 1, 'Expected 1 built PatentParity SVG figu
 for (const svgUrl of patentParitySvgs) {
   assert.ok(fs.existsSync(join(dist, svgUrl.replace(/^\/codex\//, ''))), 'Missing built PatentParity SVG '+svgUrl);
 }
+const rmtArticle=fs.readFileSync(join(dist,'blog/20261215-rmt.html'),'utf8');
+assert.match(rmtArticle, /cdn\.jsdelivr\.net\/npm\/katex@0\.16\.11\/dist\/katex\.min\.css/, 'Expected KaTeX CSS in RMT article');
+assert.match(rmtArticle, /cdn\.jsdelivr\.net\/npm\/katex@0\.16\.11\/dist\/contrib\/auto-render\.min\.js/, 'Expected KaTeX auto-render in RMT article');
+assert.match(rmtArticle, /\$\$\\rho_\{\\mathrm\{MP\}\}\(\\lambda\)/, 'Expected LaTeX display equations in RMT article');
+const rmtPngs=[...rmtArticle.matchAll(/src="(\/codex\/assets\/(?:eigenvalue-density|tracy-widom|rmt-denoised-graph)-[^"]+\.png)"/g)].map(m=>m[1]);
+assert.equal(rmtPngs.length, 3, 'Expected 3 built RMT PNG figures');
+for (const pngUrl of rmtPngs) {
+  assert.ok(fs.existsSync(join(dist, pngUrl.replace(/^\/codex\//, ''))), 'Missing built RMT PNG '+pngUrl);
+}
 const blogIndex=fs.readFileSync(join(dist,'blog/index.html'),'utf8');
+assert.match(blogIndex, /\.\/20261215-rmt\.html/, 'Blog index must link to RMT article');
+assert.ok(blogIndex.indexOf('20261215-rmt.html') < blogIndex.indexOf('20261119-singlecall.html'), 'Newest article first');
 assert.match(blogIndex, /\.\/20261119-singlecall\.html/, 'Blog index must link to Single-Call');
 assert.ok(blogIndex.indexOf('20261119-singlecall.html') < blogIndex.indexOf('20261109-temporal.html'), 'Newest article first');
 assert.match(blogIndex, /\.\/20261109-temporal\.html/, 'Blog index must link to its article');
