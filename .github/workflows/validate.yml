@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "patentlinter/**"
+      - "blog/**"
       - "package.json"
       - "package-lock.json"
       - "vite.config.js"

@@ -2,9 +2,9 @@
 
 ## Workspace topology (authoritative)
 
-- Root `index.html` is the personal homepage, not a travel-only selector. The Projects section links PatentLinter to `blog/20261103-patentlinter.html` and presents Alpha Agent through an inline `quant-note` dialog; it is not a separate deployed app. Travel links to the guides under `travel/`.
-- `blog/index.html` is the Multiagent Architecture article index. Dated editorial pages include `blog/20261103-patentlinter.html` and `blog/20261109-temporal.html`. Article descriptions are not proof of an operational deployment.
-- `blog/20261103-patentlinter.html` is the canonical PatentLinter article entrypoint, published at `/codex/blog/20261103-patentlinter.html`. The legacy `/codex/patentlinter/` route is retired and has no redirect.
+- Root `index.html` is the personal homepage, not a travel-only selector. The Projects section links PatentParity to `blog/20261103-patentparity.html` and presents Alpha Agent through an inline `quant-note` dialog; it is not a separate deployed app. Travel links to the guides under `travel/`.
+- `blog/index.html` is the Multiagent Architecture article index. Dated editorial pages include `blog/20261103-patentparity.html`, `blog/20261109-temporal.html`, and `blog/20261119-singlecall.html`. Article descriptions are not proof of an operational deployment.
+- `blog/20261103-patentparity.html` is the canonical PatentParity article entrypoint, published at `/codex/blog/20261103-patentparity.html`. Retired legacy routes are removed without redirect.
 - Homepage work owns portfolio presentation, cards, navigation and links; blog work owns the article index, dated posts and editorial metadata; each travel guide owns its itineraries, content, images and browser interactions. Preserve these boundaries and change only the requested area and its dependencies.
 - `travel/tantantan/` contains the original October 2026 Central Asia guide, editorial material, research, tests and project scripts.
 - `travel/caucasus/` contains the April 29–May 11, 2026 Caucasus itinerary (13 days), notes and tests.
