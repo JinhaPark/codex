@@ -2,7 +2,7 @@
 
 ## Workspace topology (authoritative)
 
-- Root `index.html` is the personal homepage, not a travel-only selector. The Projects section links PatentParity to `blog/20261103-patentparity.html` and presents Alpha Agent through an inline `quant-note` dialog; it is not a separate deployed app. Travel links to the guides under `travel/`.
+- Root `index.html` is the personal homepage, not a travel-only selector. The Projects section links PatentParity to `blog/20261103-patentparity.html` and Alpha Agent to `blog/20261215-rmt.html`; Alpha Agent is not a separate deployed app. Travel links to the guides under `travel/`.
 - `blog/index.html` is the Multiagent Architecture article index. Dated editorial pages include `blog/20261103-patentparity.html`, `blog/20261109-temporal.html`, `blog/20261119-singlecall.html`, and `blog/20261215-rmt.html`. Article descriptions are not proof of an operational deployment.
 - `blog/20261103-patentparity.html` is the canonical PatentParity article entrypoint, published at `/codex/blog/20261103-patentparity.html`. Retired legacy routes are removed without redirect.
 - Homepage work owns portfolio presentation, cards, navigation and links; blog work owns the article index, dated posts and editorial metadata; each travel guide owns its itineraries, content, images and browser interactions. Preserve these boundaries and change only the requested area and its dependencies.
