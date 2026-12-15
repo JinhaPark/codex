@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 790" role="img" aria-labelledby="ttl description">
+  <title id="ttl">PatentParity — decision boundaries</title>
+  <desc id="description">문서 세그먼트화와 원문 관계 그래프 구축에서 시작해 GraphRAG 문맥 탐색, 명시적 계약 기반 정합성 검토, 통제된 LLM 제안, 그리고 전문가 검토 보류 분기 및 최종 승인으로 이어지는 PatentParity의 의사결정 경계 흐름도.</desc>
+  <defs>
+    <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#52675b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#b65f32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .bg{fill:#faf9f4}
+      .panel{fill:#fffefa;stroke:#d9ddd2;stroke-width:1.5}
+      .eyebrow{font:700 11px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#b65f32;letter-spacing:1.4px}
+      .heading{font:700 21px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#243e35}
+      .subtitle{font:13px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#647168}
+      .box-neutral{fill:#fffefa;stroke:#bfc8bd;stroke-width:1.5}
+      .box-stage{fill:#f0eee4;stroke:#bfc8bd;stroke-width:1.5}
+      .box-green{fill:#edf3eb;stroke:#b2c4b2;stroke-width:1.5}
+      .box-warm{fill:#fcf3e8;stroke:#dbb58e;stroke-width:1.5}
+      .box-hold{fill:#fcf3e8;stroke:#b65f32;stroke-width:1.7}
+      .box-rule{fill:#fbf5ee;stroke:#d8b79e;stroke-width:1.4}
+      .tag{font:700 10.5px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#b65f32;letter-spacing:1px}
+      .tag-green{font:700 10.5px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#243e35;letter-spacing:1px}
+      .title-sm{font:700 16.5px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#243e35}
+      .detail{font:12.5px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#52675b}
+      .edge-note{font:12px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#52675b}
+      .edge-note-accent{font:600 12px system-ui,-apple-system,"Noto Sans KR",sans-serif;fill:#b65f32}
+      .flow{fill:none;stroke:#52675b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-main)}
+      .flow-accent{fill:none;stroke:#b65f32;stroke-width:1.9;stroke-dasharray:5 4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-accent)}
+      .flow-hold{fill:none;stroke:#b65f32;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-accent)}
+    </style>
+  </defs>
+
+  <rect class="bg" width="760" height="790" rx="12"/>
+  <rect class="panel" x="18" y="18" width="724" height="754" rx="10"/>
+
+  <text class="eyebrow" x="44" y="50">ARCHITECTURE / CONTROLLED SEMANTIC REVIEW</text>
+  <text class="heading" x="44" y="78">구조로 고정된 근거와 통제된 의미 검수 경계</text>
+  <text class="subtitle" x="44" y="101">그래프는 출처와 영향 범위를 고정하고, 모델의 해석은 전문가 승인 경계 안에서만 작동합니다.</text>
+
+  <!-- Row 1: 01 PREPARE -> 02 STRUCTURE -->
+  <rect class="box-stage" x="44" y="124" width="316" height="96" rx="10"/>
+  <text class="tag" x="62" y="147">01 · PREPARE</text>
+  <text class="title-sm" x="62" y="171">문서 · 세그먼트</text>
+  <text class="detail" x="62" y="193">원문 구조 정규화</text>
+  <text class="detail" x="62" y="210">청구항 · 문단 단위 분할</text>
+
+  <path class="flow" d="M360 172H398"/>
+
+  <rect class="box-green" x="400" y="124" width="316" height="96" rx="10"/>
+  <text class="tag-green" x="418" y="147">02 · STRUCTURE</text>
+  <text class="title-sm" x="418" y="171">원문 관계 그래프</text>
+  <text class="detail" x="418" y="193">세그먼트 × 기술 용어 연결</text>
+  <text class="detail" x="418" y="210">출처 및 버전 경계 고정</text>
+
+  <!-- Connector 02 -> 03 with left/right split annotations around center stem -->
+  <path class="flow" d="M558 220V232H380V268H202V280"/>
+  <text class="edge-note" x="366" y="254" text-anchor="end">고정된 출처 그래프 참조</text>
+  <text class="edge-note" x="394" y="254">원문 그래프 임의 수정 차단</text>
+
+  <!-- Row 2: 03 RETRIEVE <-> 04 VERIFY -->
+  <rect class="box-neutral" x="44" y="282" width="316" height="98" rx="10"/>
+  <text class="tag" x="62" y="305">03 · RETRIEVE</text>
+  <text class="title-sm" x="62" y="329">GraphRAG</text>
+  <text class="detail" x="62" y="351">검토 대상 관련 문맥 탐색</text>
+  <text class="detail" x="62" y="368">근거 후보 수집</text>
+
+  <path class="flow" d="M360 322H398"/>
+  <path class="flow-accent" d="M400 344H362"/>
+
+  <rect class="box-warm" x="400" y="282" width="316" height="98" rx="10"/>
+  <text class="tag" x="418" y="305">04 · VERIFY</text>
+  <text class="title-sm" x="418" y="329">구조화된 정합성 검토</text>
+  <text class="detail" x="418" y="351">근거 탐색 · 의미 대조 분리</text>
+  <text class="detail" x="418" y="368">부족한 근거는 제한된 재탐색</text>
+
+  <!-- Connector 04 -> 05 with left/right split annotations around center stem -->
+  <path class="flow" d="M558 380V392H380V432"/>
+  <text class="edge-note" x="366" y="416" text-anchor="end">제한된 문맥 · 비용 경계</text>
+  <text class="edge-note" x="394" y="416">근거 위치가 결합된 제안</text>
+
+  <!-- Row 3: 05 PROPOSE -->
+  <rect class="box-stage" x="44" y="434" width="672" height="92" rx="10"/>
+  <text class="tag" x="62" y="457">05 · PROPOSE</text>
+  <text class="title-sm" x="62" y="481">통제된 LLM API 제안 및 변경 영향 범위 제한</text>
+  <text class="detail" x="62" y="504">번역 의미와 용어 선택에 관한 근거 있는 제안만 산출하며, 변경 시 그래프가 가리키는 영향 범위만 선별</text>
+
+  <!-- Split outcomes: Hold vs Specialist Sign-off (inward-aligned labels stay away from outer borders) -->
+  <path class="flow-hold" d="M202 526V572"/>
+  <text class="edge-note-accent" x="216" y="554">근거 부족 · 불확실</text>
+
+  <path class="flow" d="M558 526V572"/>
+  <text class="edge-note" x="544" y="554" text-anchor="end">근거 충족 · 전문가 핸드오프</text>
+
+  <!-- Row 4: Hold vs Sign-off -->
+  <rect class="box-hold" x="44" y="574" width="316" height="100" rx="10"/>
+  <text class="tag" x="62" y="597">REVIEW HOLD</text>
+  <text class="title-sm" x="62" y="621">전문가 검토 보류</text>
+  <text class="detail" x="62" y="643">모호성 · 권한 경계 · 예산 한도 도달 시</text>
+  <text class="detail" x="62" y="660">임의 확정 통과 없이 검토 대상으로 분리</text>
+
+  <rect class="box-green" x="400" y="574" width="316" height="100" rx="10"/>
+  <text class="tag-green" x="418" y="597">06 · APPROVE</text>
+  <text class="title-sm" x="418" y="621">인간 전문가의 최종 결정</text>
+  <text class="detail" x="418" y="643">변리사 · 번역 · 기술 전문가 확인(Sign-off)</text>
+  <text class="detail" x="418" y="660">최종 법적 · 기술적 책임 경계</text>
+
+  <!-- Governance summary bar -->
+  <rect class="box-rule" x="44" y="698" width="672" height="52" rx="8"/>
+  <text class="tag" x="62" y="719">GOVERNANCE PRINCIPLE</text>
+  <text class="detail" x="62" y="738">구조로 고정할 지식(출처 · 용어 관계 · 영향 범위)과 맥락에 맡길 판단(의미 해석 · 전문가 승인)의 분리</text>
+</svg>
