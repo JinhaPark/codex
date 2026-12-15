@@ -46,6 +46,7 @@ assert.doesNotMatch(blogIndex, /patentlinter/i, 'Blog index must not mention ret
 const root=fs.readFileSync(join(dist,'index.html'),'utf8');
 assert.match(root, /\.\/travel\/tantantan\//);
 assert.match(root, /\.\/blog\/20261103-patentparity\.html/, 'Home card must link to PatentParity');
+assert.match(root, /\.\/blog\/20261215-rmt\.html/, 'Home card must link to RMT article');
 assert.doesNotMatch(root, /patentlinter/i, 'Home page must not retain retired branding');
 assert.match(root, /\.\/travel\/caucasus\//);
 for (const file of ['sw-tantantan.js','sw-caucasus.js','sw.js','manifest-tantantan.webmanifest','manifest-caucasus.webmanifest']) {
